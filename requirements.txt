@@ -1,0 +1,6 @@
+# Le moteur (package `agent`) et le CLI ne demandent AUCUNE dépendance :
+# bibliothèque standard Python 3.10+ uniquement.
+#
+# Couche API HTTP optionnelle (api.py) :
+fastapi>=0.110
+uvicorn>=0.29
