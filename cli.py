@@ -2,10 +2,10 @@
 """Interface en ligne de commande de l'agent IA documentaire.
 
 Exemples :
-    python cli.py --docs data/exemples ask "Qu'est-ce que Syntropie ?"
-    python cli.py --docs data/exemples search "portage salarial"
-    python cli.py --docs data/exemples prompt "Quels sont les prix ?"
-    python cli.py --docs data/exemples ask "..." --json
+    python cli.py --docs data/corpus-web3 ask "Qu'est-ce que Syntropie ?"
+    python cli.py --docs data/corpus-web3 search "portage salarial"
+    python cli.py --docs data/corpus-web3 prompt "Quels sont les prix ?"
+    python cli.py --docs data/corpus-web3 ask "..." --json
 """
 
 from __future__ import annotations
@@ -20,12 +20,12 @@ from agent import DocumentAgent, DocumentIndex
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Agent IA documentaire — réponses sourcées sur vos documents."
+        description="Agent documentaire Web3 — réponses sourcées sur la documentation publique des standards de jetons."
     )
     parser.add_argument(
         "--docs",
-        default="data/exemples",
-        help="Dossier de documents .txt/.md à indexer (défaut : data/exemples)",
+        default="data/corpus-web3",
+        help="Dossier de documents .txt/.md à indexer (défaut : data/corpus-web3)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
